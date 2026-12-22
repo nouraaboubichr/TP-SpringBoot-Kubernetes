@@ -1,0 +1,8 @@
+.git
+.idea
+*.iml
+src
+target/*
+!target/demo-k8s-0.0.1-SNAPSHOT.jar
+verification
+*.zip

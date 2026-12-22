@@ -1,0 +1,20 @@
+Vérification réelle locale du TP — 22/12/2026 UTC
+Spring Boot 3.3.0 / Maven 3.9.9
+BUILD SUCCESS — 2 tests, 0 échec, 0 erreur
+Compilation de vérification sur Java 21, source/target 17 (release désactivé uniquement dans cet environnement).
+
+Test HTTP local, port 8080:
+GET /api/hello => {"message": "Hello from Spring Boot on Kubernetes", "status": "OK"}
+GET /actuator/health => {"status": "UP", "groups": ["liveness", "readiness"]}
+
+Test HTTP local, port 8081:
+GET /api/hello => {"status": "OK", "message": "Hello from Kubernetes Deployment"}
+GET /actuator/health => {"status": "UP", "groups": ["liveness", "readiness"]}
+
+Test HTTP local, port 8082:
+GET /api/hello => {"message": "Hello from ConfigMap in Kubernetes", "status": "OK"}
+GET /actuator/health => {"status": "UP", "groups": ["liveness", "readiness"]}
+
+Les cinq manifests YAML sont syntaxiquement valides et leurs labels/ports/référence ConfigMap sont cohérents.
+Docker, kubectl et Minikube ne sont pas disponibles dans cet environnement : aucun déploiement Kubernetes réel n’a été exécuté.
+Les tests 8081 et 8082 vérifient les variables APP_MESSAGE en local, pas les pods du cluster.
