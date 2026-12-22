@@ -235,17 +235,5 @@ Pour revenir à la version de base : `kubectl apply -f k8s-deployment.yaml`.
 - **Service inaccessible** : vérifier selector app: demo-k8s, endpoints, port et tunnel Minikube sur Windows.
 - **ConfigMap non trouvée** : appliquer k8s-configmap.yaml avant son Deployment.
 - **Port 8080 occupé** : arrêter l'application locale, ou utiliser un autre port hôte pour port-forward.
+<img width="680" height="375" alt="image" src="https://github.com/user-attachments/assets/0ff57bb3-3afc-4442-88a0-c13e3cac5bb5" />
 
-## 10. Nettoyage
-
-Supprimer uniquement les ressources de ce TP :
-
-```bash
-kubectl delete -f k8s-service.yaml --ignore-not-found
-kubectl delete -f k8s-deployment.yaml --ignore-not-found
-kubectl delete -f k8s-configmap.yaml --ignore-not-found
-kubectl delete -f k8s-namespace.yaml --ignore-not-found
-minikube stop
-```
-
-**Attention :** ne pas supprimer le namespace s'il contient d'autres ressources utiles.
